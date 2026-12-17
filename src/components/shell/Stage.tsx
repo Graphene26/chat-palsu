@@ -103,6 +103,7 @@ export function Stage() {
                 <div className="stage-overlay pointer-events-none absolute inset-0" aria-hidden="true">
                   {outline ? (
                     <span
+                      data-selection-outline
                       className="absolute rounded-[10px] outline-[1.5px] outline-primary outline-offset-2 outline-solid"
                       style={{ top: outline.top, left: outline.left, width: outline.width, height: outline.height, outlineWidth: 1.5 / zoom }}
                     />

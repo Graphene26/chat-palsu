@@ -10,8 +10,8 @@ beforeAll(() => {
 })
 
 beforeEach(() => {
-  // Close the 400ms undo grouping window left open by the previous test.
-  vi.advanceTimersByTime(500)
+  // Close the undo grouping window left open by the previous test.
+  vi.advanceTimersByTime(1000)
   store().loadProject(sampleProject())
 })
 
@@ -41,6 +41,21 @@ describe("project store", () => {
     expect(store().project.messages[0].id).toBe("m6")
     store().moveMessage("m6", 99)
     expect(store().project.messages.at(-1)?.id).toBe("m6")
+  })
+
+  it("merges typing in one field but keeps discrete actions apart", () => {
+    store().setTitle("C")
+    store().setTitle("Ch")
+    store().setTitle("Cha")
+    expect(temporal().pastStates.length).toBe(1)
+    store().setPlatform("instagram")
+    store().setPlatform("tiktok")
+    expect(temporal().pastStates.length).toBe(3)
+    store().setTitle("Chat")
+    expect(temporal().pastStates.length).toBe(4)
+    vi.advanceTimersByTime(1000)
+    store().setTitle("Chat 2")
+    expect(temporal().pastStates.length).toBe(5)
   })
 
   it("undoes and redoes, and loadProject clears history", async () => {

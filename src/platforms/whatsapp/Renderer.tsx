@@ -122,7 +122,7 @@ export function WhatsAppRenderer({ project, me, them }: RendererProps) {
         </span>
       </header>
 
-      <div className={`wa-body ${appearance.wallpaper === "plain" ? "" : "wa-wallpaper"}`} style={wallpaperStyle}>
+      <div data-chat-body className={`wa-body ${appearance.wallpaper === "plain" ? "" : "wa-wallpaper"}`} style={wallpaperStyle}>
         <div className="wa-list">
           {groupMessages(project.messages).map(({ message, first, last }) => {
             if (message.kind === "date") {

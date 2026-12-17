@@ -43,6 +43,24 @@ export function emptyMessage(partial: Partial<Message> = {}): Message {
   }
 }
 
+/**
+ * Undo grouping: repeated edits to the same field within a short window (typing, dragging a
+ * slider) become one undo step. Discrete actions (add, swap, platform...) never merge.
+ */
+let pendingGroup: string | null = null
+const GROUP_WINDOW_MS = 800
+
+function grouped<T>(key: string, fn: () => T): T {
+  pendingGroup = key
+  try {
+    return fn()
+  } finally {
+    pendingGroup = null
+  }
+}
+
+const keysOf = (patch: object) => Object.keys(patch).sort().join(",")
+
 function touch(project: Project, patch: Partial<Project>): Project {
   return { ...project, ...patch, isSample: patch.isSample ?? project.isSample }
 }
@@ -52,24 +70,30 @@ export const useProjectStore = create<ProjectState>()(
     (set, get) => ({
       project: sampleProject(),
 
-      setTitle: (title) => set((s) => ({ project: touch(s.project, { title }) })),
+      setTitle: (title) => grouped("title", () => set((s) => ({ project: touch(s.project, { title }) }))),
       setPlatform: (platform) => set((s) => ({ project: touch(s.project, { platform }) })),
       setChatTheme: (chatTheme) => set((s) => ({ project: touch(s.project, { chatTheme }) })),
       setAppearance: (patch) =>
-        set((s) => ({ project: touch(s.project, { appearance: { ...s.project.appearance, ...patch } }) })),
+        grouped(`appearance:${keysOf(patch)}`, () =>
+          set((s) => ({ project: touch(s.project, { appearance: { ...s.project.appearance, ...patch } }) })),
+        ),
       setStatusBar: (patch) =>
-        set((s) => ({
-          project: touch(s.project, {
-            appearance: { ...s.project.appearance, statusBar: { ...s.project.appearance.statusBar, ...patch } },
-          }),
-        })),
+        grouped(`statusbar:${keysOf(patch)}`, () =>
+          set((s) => ({
+            project: touch(s.project, {
+              appearance: { ...s.project.appearance, statusBar: { ...s.project.appearance.statusBar, ...patch } },
+            }),
+          })),
+        ),
 
       updateParticipant: (id, patch) =>
-        set((s) => ({
-          project: touch(s.project, {
-            participants: s.project.participants.map((p) => (p.id === id ? { ...p, ...patch } : p)),
-          }),
-        })),
+        grouped(`participant:${id}:${keysOf(patch)}`, () =>
+          set((s) => ({
+            project: touch(s.project, {
+              participants: s.project.participants.map((p) => (p.id === id ? { ...p, ...patch } : p)),
+            }),
+          })),
+        ),
 
       addMessage: (partial, afterId) => {
         const { project } = get()
@@ -88,11 +112,13 @@ export const useProjectStore = create<ProjectState>()(
       },
 
       updateMessage: (id, patch) =>
-        set((s) => ({
-          project: touch(s.project, {
-            messages: s.project.messages.map((m) => (m.id === id ? { ...m, ...patch } : m)),
-          }),
-        })),
+        grouped(`message:${id}:${keysOf(patch)}`, () =>
+          set((s) => ({
+            project: touch(s.project, {
+              messages: s.project.messages.map((m) => (m.id === id ? { ...m, ...patch } : m)),
+            }),
+          })),
+        ),
 
       removeMessage: (id) =>
         set((s) => ({
@@ -157,15 +183,16 @@ export const useProjectStore = create<ProjectState>()(
       partialize: (state) => ({ project: state.project }),
       equality: (a, b) => a.project === b.project,
       limit: 100,
-      // Group rapid edits (typing in a field) into one undo step.
       handleSet: (handleSet) => {
-        let timer: ReturnType<typeof setTimeout> | undefined
+        let lastGroup: string | null = null
+        let lastAt = 0
         return (...args: Parameters<typeof handleSet>) => {
-          if (!timer) handleSet(...args)
-          clearTimeout(timer)
-          timer = setTimeout(() => {
-            timer = undefined
-          }, 400)
+          const group = pendingGroup
+          const now = Date.now()
+          const merge = group !== null && group === lastGroup && now - lastAt < GROUP_WINDOW_MS
+          lastGroup = group
+          lastAt = now
+          if (!merge) handleSet(...args)
         }
       },
     },

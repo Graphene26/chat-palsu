@@ -32,7 +32,7 @@ export function DmRenderer({ project, me, them, config }: RendererProps & { conf
   return (
     <>
       <Header them={them} />
-      <div className="dm-body">
+      <div data-chat-body className="dm-body">
         <div className="dm-list">
           {groupMessages(project.messages).map(({ message, first, last }) => {
             if (message.kind === "date") {
