@@ -298,3 +298,54 @@
     transition-duration: 1ms !important;
   }
 }
+
+/* Slider (DESIGN.md §6.7). The filled range reads --pct set inline. */
+.range-input {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+.range-input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, var(--primary) var(--pct, 50%), var(--muted) var(--pct, 50%));
+}
+[data-app-theme="dark"] .range-input::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--primary) var(--pct, 50%), var(--border-strong) var(--pct, 50%));
+}
+.range-input::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--muted);
+}
+.range-input::-moz-range-progress {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--primary);
+}
+.range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: var(--card);
+  border: 1.5px solid var(--primary);
+  box-shadow: var(--shadow-xs);
+}
+.range-input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--card);
+  border: 1.5px solid var(--primary);
+}
+.range-input:hover::-webkit-slider-thumb,
+.range-input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 20%, transparent);
+}
+.range-input:focus-visible {
+  outline: none;
+}
