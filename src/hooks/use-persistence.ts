@@ -5,6 +5,17 @@ import { toast } from "sonner"
 import { useProjectStore } from "@/store/project"
 import { useUiStore } from "@/store/ui"
 import { loadStoredProject, saveProject } from "@/store/persistence"
+import { platforms } from "@/platforms/registry"
+
+/** Reads ?platform= from a landing catalog link once, then cleans the URL. */
+function takePlatformParam() {
+  const url = new URL(window.location.href)
+  const id = url.searchParams.get("platform")
+  if (!id) return null
+  url.searchParams.delete("platform")
+  window.history.replaceState(null, "", url.pathname + url.search + url.hash)
+  return platforms.find((p) => p.id === id)?.id ?? null
+}
 
 /** Loads the saved project after mount, then autosaves every change (debounced). */
 export function usePersistence() {
@@ -17,7 +28,11 @@ export function usePersistence() {
     loadStoredProject()
       .then((stored) => {
         if (cancelled) return
-        if (stored) useProjectStore.getState().loadProject(stored)
+        const wanted = takePlatformParam()
+        const project = stored ?? useProjectStore.getState().project
+        if (stored || wanted) useProjectStore.getState().loadProject(wanted ? { ...project, platform: wanted } : project)
+        // loadProject runs before autosave subscribes, so keep a deep-linked platform explicitly.
+        if (wanted) void saveProject(useProjectStore.getState().project).catch(() => {})
         ui.setSaveStatus("saved")
       })
       .catch(() => {

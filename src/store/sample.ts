@@ -86,3 +86,28 @@ export function blankProject(id: string): Project {
     messages: [],
   }
 }
+
+/** A fuller sample for landing previews: fills the screen so a cropped preview still shows bubbles. */
+export function previewProject(platform: Project["platform"], chatTheme: Project["chatTheme"] = "light"): Project {
+  const base = sampleProject()
+  const T = THEM_ID
+  const M = ME_ID
+  return {
+    ...base,
+    id: `preview-${platform}`,
+    platform,
+    chatTheme,
+    appearance: { ...base.appearance, showInputBar: true },
+    messages: [
+      msg("pv1", T, { text: "Did you see the forecast for Saturday?", time: "09:20" }),
+      msg("pv2", M, { text: "Sunny until 3, then rain", time: "09:21" }),
+      msg("pv3", M, { text: "Morning game then?", time: "09:21" }),
+      msg("pv4", T, { text: "Works for me. Court 4 is free at 10", time: "09:24" }),
+      msg("pv5", M, { text: "Booked it", time: "09:30", reaction: "🔥" }),
+      msg("pv6", T, { text: "I still have your spare racket btw", time: "09:31" }),
+      msg("pv7", M, { kind: "voice", durationSec: 9, time: "09:33" }),
+      msg("pv8", T, { text: "Haha fine, I'll bring it", time: "09:34", replyToId: "pv6" }),
+      msg("pv9", M, { text: "See you at 10", time: "09:41" }),
+    ],
+  }
+}

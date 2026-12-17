@@ -2,17 +2,17 @@
 
 import Link from "next/link"
 import { useStore } from "zustand"
-import { Download, Ellipsis, FilePlus2, PanelLeft, Redo2, RotateCcw, Settings2, SunMoon, Undo2 } from "lucide-react"
+import { Download, Ellipsis, FilePlus2, PanelLeft, Redo2, RotateCcw, Settings2, Undo2 } from "lucide-react"
 import { toast } from "sonner"
 import type { PlatformId } from "@/types/project"
 import { useProjectStore } from "@/store/project"
 import { useUiStore } from "@/store/ui"
 import { platforms } from "@/platforms/registry"
-import { useAppTheme } from "@/lib/app-theme"
 import { cn } from "@/lib/utils"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { IconButton } from "./IconButton"
+import { ThemeToggle } from "./ThemeToggle"
 import { editor } from "./actions"
 import { mod } from "./shortcut-labels"
 
@@ -47,7 +47,6 @@ export function TopBar({ compactLeft, compactInspector }: { compactLeft: boolean
   const select = useUiStore((s) => s.select)
   const canUndo = useStore(useProjectStore.temporal, (s) => s.pastStates.length > 0)
   const canRedo = useStore(useProjectStore.temporal, (s) => s.futureStates.length > 0)
-  const [theme, setTheme] = useAppTheme()
 
   function replace(kind: "blank" | "sample") {
     select(null)
@@ -108,11 +107,7 @@ export function TopBar({ compactLeft, compactInspector }: { compactLeft: boolean
         <SaveIndicator />
         <IconButton label="Undo" shortcut={`${mod}Z`} icon={<Undo2 {...icon} />} disabled={!canUndo} onClick={editor.undo} className="hidden sm:inline-flex" />
         <IconButton label="Redo" shortcut={`⇧${mod}Z`} icon={<Redo2 {...icon} />} disabled={!canRedo} onClick={editor.redo} className="hidden sm:inline-flex" />
-        <IconButton
-          label={theme === "dark" ? "Switch studio to light" : "Switch studio to dark"}
-          icon={<SunMoon {...icon} />}
-          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-        />
+        <ThemeToggle />
         <DropdownMenu>
           <DropdownMenuTrigger
             aria-label="More"

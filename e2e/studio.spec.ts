@@ -94,7 +94,7 @@ test("chat canvas ignores the studio theme", async ({ page }) => {
       return [r.fontFamily, r.color, b.backgroundColor, b.color, b.fontSize]
     })
   const light = await probe()
-  await page.getByRole("button", { name: /Switch studio to dark/ }).click()
+  await page.getByRole("button", { name: /Switch to dark theme/ }).click()
   await expect(page.locator("html")).toHaveAttribute("data-app-theme", "dark")
   expect(await probe()).toEqual(light)
 })

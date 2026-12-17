@@ -29,7 +29,7 @@ Add a platform by creating `src/platforms/<id>/` (Renderer, css, icons) and regi
 Design Read: Studio = creative editing tool for content creators, neutral studio chrome, dial ENERGY 1 / RHYTHM 1 / MOTION 1 (the canvas carries the color). Landing = product page for the same audience, dial ENERGY 2 / RHYTHM 2 / MOTION 1.
 
 Owner kept these flagged patterns on 2026-12-17:
-- **Dot-grid stage (R-07):** marks the stage as a workspace the device sits on; only on the stage, never on pages.
+- **Dot-grid stage (R-07):** marks the stage as a workspace the device sits on; only on the studio stage and the landing catalog card previews (mini stages, DESIGN.md §6.18), never as a page background.
 - **Lucide icons (R-04):** one consistent outline verb per editor action, each with tooltip and shortcut (DESIGN.md §8).
 - **Geist + Geist Mono (R-06):** stays legible at the dense 13px control size; mono only for numbers (timestamps, zoom, sizes).
 - **Rainbow brand gradient (R-01):** signature only: logo mark, Export hover ring, export spinner. Never a fill, never in the canvas.
@@ -40,3 +40,6 @@ Other reasons:
 - Shadows only on floating layers (toolbar, popover, modal) to mark elevation; panels use 1px borders.
 - Placeholders: logo is a plain gradient square + wordmark until the owner supplies one; default avatars are initials; sample chat content is labelled "Sample".
 - No em dashes in any UI copy (R-02).
+- Landing: the catalog card ↗ (R-08) marks that the whole card opens the studio, and separates ready layouts from "Soon" ones; no other decorative arrows.
+- Landing rhythm (R-05): hero, catalog grid, mirrored script section, footer. No feature grid, stats or testimonials; previews are live renders of the real canvas, never screenshots or skeletons.
+- Landing gradient: only the nav logo mark, so the one-instance-per-viewport rule (DESIGN.md §3) holds.
