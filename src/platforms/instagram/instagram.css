@@ -1,0 +1,189 @@
+/* Instagram DM replica (Layer B). */
+
+[data-chat-platform="instagram"][data-chat-theme="light"] {
+  --chat-bg: #ffffff;
+  --chat-text: #000000;
+  --chat-statusbar-fg: #000;
+  --chat-home: #000;
+  --chat-header-border: #efefef;
+  --chat-sub: #737373;
+  --chat-meta: #8e8e8e;
+  --chat-in: #efefef;
+  --chat-in-fg: #000000;
+  --chat-out: linear-gradient(180deg, #8f3bff 0%, #5b4dff 55%, #3a6dff 100%);
+  --chat-out-fg: #ffffff;
+  --chat-quote-bg: #f2f2f2;
+  --chat-quote-fg: #737373;
+  --chat-reaction-bg: #efefef;
+  --chat-field-border: #dbdbdb;
+  --chat-field-bg: #ffffff;
+  --chat-placeholder: #8e8e8e;
+  --chat-camera: #3797f0;
+  --chat-placeholder-bg: #e6e6e6;
+  --chat-placeholder-fg: #a5a5a5;
+}
+
+[data-chat-platform="instagram"][data-chat-theme="dark"] {
+  --chat-bg: #000000;
+  --chat-text: #f5f5f5;
+  --chat-statusbar-fg: #fff;
+  --chat-home: #fff;
+  --chat-header-border: #262626;
+  --chat-sub: #a8a8a8;
+  --chat-meta: #a8a8a8;
+  --chat-in: #262626;
+  --chat-in-fg: #f5f5f5;
+  --chat-out: linear-gradient(180deg, #8f3bff 0%, #5b4dff 55%, #3a6dff 100%);
+  --chat-out-fg: #ffffff;
+  --chat-quote-bg: #1f1f1f;
+  --chat-quote-fg: #a8a8a8;
+  --chat-reaction-bg: #262626;
+  --chat-field-border: #363636;
+  --chat-field-bg: #121212;
+  --chat-placeholder: #a8a8a8;
+  --chat-camera: #3797f0;
+  --chat-placeholder-bg: #262626;
+  --chat-placeholder-fg: #555555;
+}
+
+[data-chat-platform="instagram"] .ig-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 16px 0 8px;
+  border-bottom: 0.5px solid var(--chat-header-border);
+  background: var(--chat-bg);
+  flex-shrink: 0;
+}
+[data-chat-platform="instagram"] .ig-back {
+  display: inline-flex;
+}
+[data-chat-platform="instagram"] .ig-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+}
+[data-chat-platform="instagram"] .ig-online-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #1cd14f;
+  border: 2px solid var(--chat-bg);
+}
+[data-chat-platform="instagram"] .ig-title {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+[data-chat-platform="instagram"] .ig-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+[data-chat-platform="instagram"] .ig-name-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-chat-platform="instagram"] .ig-sub {
+  font-size: 12px;
+  color: var(--chat-sub);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-chat-platform="instagram"] .ig-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+[data-chat-platform="instagram"] .dm-out .dm-avatar-slot {
+  display: none;
+}
+[data-chat-platform="instagram"] .dm-list {
+  padding-left: 12px;
+}
+[data-chat-platform="instagram"] .dm-bubble {
+  padding: 9px 14px;
+  border-radius: 22px;
+  background: var(--chat-in);
+  color: var(--chat-in-fg);
+}
+[data-chat-platform="instagram"] .dm-out .dm-bubble {
+  background: var(--chat-out);
+  color: var(--chat-out-fg);
+}
+/* Grouped corners: the side facing the sender tightens between consecutive messages. */
+[data-chat-platform="instagram"] .dm-in:not(.dm-last) .dm-bubble {
+  border-bottom-left-radius: 6px;
+}
+[data-chat-platform="instagram"] .dm-in:not(.dm-first) .dm-bubble {
+  border-top-left-radius: 6px;
+}
+[data-chat-platform="instagram"] .dm-out:not(.dm-last) .dm-bubble {
+  border-bottom-right-radius: 6px;
+}
+[data-chat-platform="instagram"] .dm-out:not(.dm-first) .dm-bubble {
+  border-top-right-radius: 6px;
+}
+[data-chat-platform="instagram"] .dm-media-img {
+  border-radius: 20px;
+}
+[data-chat-platform="instagram"] .dm-caption {
+  align-self: inherit;
+}
+[data-chat-platform="instagram"] .dm-voice-play {
+  color: inherit;
+}
+[data-chat-platform="instagram"] .dm-reaction {
+  box-shadow: none;
+}
+[data-chat-platform="instagram"] .dm-typing {
+  padding: 13px 14px;
+}
+
+[data-chat-platform="instagram"] .ig-input {
+  padding: 8px 14px 32px;
+  background: var(--chat-bg);
+  flex-shrink: 0;
+}
+[data-chat-platform="instagram"][data-chat-device="none"] .ig-input {
+  padding-bottom: 12px;
+}
+[data-chat-platform="instagram"] .ig-input-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 14px 0 5px;
+  border-radius: 23px;
+  border: 1px solid var(--chat-field-border);
+  background: var(--chat-field-bg);
+}
+[data-chat-platform="instagram"] .ig-camera {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--chat-camera);
+  color: #fff;
+}
+[data-chat-platform="instagram"] .ig-placeholder {
+  flex: 1;
+  font-size: 15.5px;
+  color: var(--chat-placeholder);
+}
+[data-chat-platform="instagram"] .ig-input-icons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}

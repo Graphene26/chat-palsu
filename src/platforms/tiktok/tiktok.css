@@ -1,0 +1,177 @@
+/* TikTok DM replica (Layer B). Colors are approximations of the current app. */
+
+[data-chat-platform="tiktok"][data-chat-theme="light"] {
+  --chat-bg: #ffffff;
+  --chat-text: #161823;
+  --chat-statusbar-fg: #000;
+  --chat-home: #000;
+  --chat-header-border: #ececed;
+  --chat-sub: #8a8b91;
+  --chat-meta: #8a8b91;
+  --chat-in: #f1f1f2;
+  --chat-in-fg: #161823;
+  --chat-out: #2f80ed;
+  --chat-out-fg: #ffffff;
+  --chat-quote-bg: #f8f8f8;
+  --chat-quote-fg: #8a8b91;
+  --chat-reaction-bg: #f1f1f2;
+  --chat-field-bg: #f1f1f2;
+  --chat-placeholder: #8a8b91;
+  --chat-icon: #161823;
+  --chat-placeholder-bg: #e3e3e4;
+  --chat-placeholder-fg: #a8a9ad;
+}
+
+[data-chat-platform="tiktok"][data-chat-theme="dark"] {
+  --chat-bg: #121212;
+  --chat-text: #ffffff;
+  --chat-statusbar-fg: #fff;
+  --chat-home: #fff;
+  --chat-header-border: #252525;
+  --chat-sub: #a7a7ab;
+  --chat-meta: #a7a7ab;
+  --chat-in: #2b2b2b;
+  --chat-in-fg: #ffffff;
+  --chat-out: #2f80ed;
+  --chat-out-fg: #ffffff;
+  --chat-quote-bg: #1e1e1e;
+  --chat-quote-fg: #a7a7ab;
+  --chat-reaction-bg: #2b2b2b;
+  --chat-field-bg: #2b2b2b;
+  --chat-placeholder: #a7a7ab;
+  --chat-icon: #ffffff;
+  --chat-placeholder-bg: #2b2b2b;
+  --chat-placeholder-fg: #5c5c5c;
+}
+
+[data-chat-platform="tiktok"] .tt-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 58px;
+  padding: 0 16px 0 8px;
+  border-bottom: 0.5px solid var(--chat-header-border);
+  background: var(--chat-bg);
+  flex-shrink: 0;
+}
+[data-chat-platform="tiktok"] .tt-back {
+  display: inline-flex;
+}
+[data-chat-platform="tiktok"] .tt-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+[data-chat-platform="tiktok"] .tt-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+}
+[data-chat-platform="tiktok"] .tt-online-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #1dd765;
+  border: 2px solid var(--chat-bg);
+}
+[data-chat-platform="tiktok"] .tt-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+[data-chat-platform="tiktok"] .tt-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 17px;
+  font-weight: 600;
+}
+[data-chat-platform="tiktok"] .tt-name-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-chat-platform="tiktok"] .tt-sub {
+  font-size: 12px;
+  color: var(--chat-sub);
+}
+[data-chat-platform="tiktok"] .tt-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+[data-chat-platform="tiktok"] .dm-list {
+  padding: 8px 16px 12px;
+}
+[data-chat-platform="tiktok"] .dm-row {
+  align-items: flex-start;
+  gap: 10px;
+}
+[data-chat-platform="tiktok"] .dm-row.dm-first {
+  margin-top: 14px;
+}
+[data-chat-platform="tiktok"] .dm-row:not(.dm-first) {
+  margin-top: 6px;
+}
+[data-chat-platform="tiktok"] .dm-bubble {
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: var(--chat-in);
+  color: var(--chat-in-fg);
+  font-size: 15.5px;
+}
+[data-chat-platform="tiktok"] .dm-out .dm-bubble {
+  background: var(--chat-out);
+  color: var(--chat-out-fg);
+}
+[data-chat-platform="tiktok"] .dm-media-img {
+  border-radius: 10px;
+}
+[data-chat-platform="tiktok"] .dm-quote {
+  border-radius: 10px;
+}
+[data-chat-platform="tiktok"] .dm-typing {
+  padding: 13px 14px;
+}
+
+[data-chat-platform="tiktok"] .tt-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 32px;
+  border-top: 0.5px solid var(--chat-header-border);
+  background: var(--chat-bg);
+  color: var(--chat-icon);
+  flex-shrink: 0;
+}
+[data-chat-platform="tiktok"][data-chat-device="none"] .tt-input {
+  padding-bottom: 12px;
+}
+[data-chat-platform="tiktok"] .tt-input-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  height: 42px;
+  padding: 0 12px 0 14px;
+  border-radius: 8px;
+  background: var(--chat-field-bg);
+}
+[data-chat-platform="tiktok"] .tt-placeholder {
+  flex: 1;
+  font-size: 15px;
+  color: var(--chat-placeholder);
+}
+[data-chat-platform="tiktok"] .tt-input-icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+[data-chat-platform="tiktok"] .tt-mic {
+  display: inline-flex;
+}
