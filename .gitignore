@@ -48,3 +48,7 @@ next-env.d.ts
 
 # local claude settings
 .claude/settings.local.json
+
+# cloudflare
+.wrangler/
+.dev.vars*

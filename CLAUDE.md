@@ -6,7 +6,11 @@ Browser-only editor for mock chat screenshots (WhatsApp, Instagram DM, TikTok DM
 
 ## Commands
 - `pnpm dev` (port 3000), `pnpm build`, `pnpm lint`, `pnpm typecheck`
-- `pnpm test` (Vitest unit), `pnpm test:e2e` (Playwright, starts its own dev server)
+- `pnpm test` (Vitest unit), `pnpm test:e2e` (Playwright; reuses the server on `PORT`, default 3000)
+- `pnpm preview` (static build served by wrangler on 8787; `PORT=8787 pnpm test:e2e` tests it), `pnpm deploy` (build + `wrangler deploy`)
+
+## Deploy
+Static export (`output: "export"` → `out/`) served as Cloudflare Workers static assets (`wrangler.jsonc`, no Worker script). No server code is possible: no route handlers, server actions, `cookies()`/`headers()`, or `use cache`.
 
 ## UI work: read in this order
 1. `DESIGN.md` is the direction (R-37). It governs **Layer A, the app shell only**.
@@ -22,7 +26,7 @@ Browser-only editor for mock chat screenshots (WhatsApp, Instagram DM, TikTok DM
 Add a platform by creating `src/platforms/<id>/` (Renderer, css, icons) and registering it in `src/platforms/registry.ts`. The editor never branches on platform id; it reads `capabilities` from the registry.
 
 ## Next.js 16 gotchas in this repo
-- `cacheComponents` is on. Never call `Date.now()`, `new Date()`, `Math.random()` or `nanoid()` during render in a client component. Generate ids and times in event handlers, effects or store actions. Seed data uses fixed ids and fixed times.
+- `cacheComponents` is off (static export does not support it). Still never call `Date.now()`, `new Date()`, `Math.random()` or `nanoid()` during render in a client component. Generate ids and times in event handlers, effects or store actions. Seed data uses fixed ids and fixed times.
 - Studio state loads from IndexedDB after mount; render a loading state until hydrated.
 
 ## antislop decisions (R-31 reasons, R-37 overrides)

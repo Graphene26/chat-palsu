@@ -27,6 +27,12 @@ them: [sticker 😂]
 - `pnpm test`: Vitest unit tests
 - `pnpm test:e2e`: Playwright e2e (reuses a running dev server on port 3000, or starts one)
 
+## Deploy (Cloudflare)
+The app builds to plain static files in `out/` and is served as Cloudflare Workers static assets (`wrangler.jsonc`).
+- From your machine: `pnpm deploy` (runs `pnpm build`, then `wrangler deploy`; the first time, `npx wrangler login`).
+- From GitHub: Cloudflare dashboard, Workers & Pages, Create, Import a repository. Build command `pnpm build`, deploy command `npx wrangler deploy`.
+- Local check of the deployed files: `pnpm preview` (http://localhost:8787).
+
 ## Project notes
 - Design direction: `DESIGN.md`. Design rules: `.claude/skills/antislop` (gate reports in `docs/antislop-gate.md`).
 - Add a platform: create `src/platforms/<id>/` and register it in `src/platforms/registry.ts`.

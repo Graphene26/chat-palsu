@@ -1,3 +1,6 @@
 allowBuilds:
   sharp: false
   unrs-resolver: false
+  # Wrangler dependencies: their install scripts set up the platform binary (needed by wrangler dev/deploy).
+  esbuild: true
+  workerd: true

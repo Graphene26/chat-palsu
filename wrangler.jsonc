@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Static assets only: no Worker script runs, Cloudflare serves the files in out/ (built by `pnpm build`).
+  "name": "fake-chat-studio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // /studio is served from out/studio.html; unknown paths get out/404.html.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
