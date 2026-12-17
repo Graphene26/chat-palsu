@@ -1,0 +1,300 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Shell dark mode follows data-app-theme on <html>, never the OS setting (DESIGN.md §10). */
+@custom-variant dark (&:where([data-app-theme="dark"], [data-app-theme="dark"] *));
+
+:root,
+[data-app-theme="light"] {
+  --radius: 0.5rem;
+
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #6161ff;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f2f2f2; /* shadcn hover fill, NOT brand */
+  --accent-foreground: #0a0a0a;
+  --destructive: #e7000b;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #6161ff;
+
+  --sidebar: #fafafa;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #6161ff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f2f2f2;
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #6161ff;
+
+  --primary-hover: #5252f0;
+  --primary-active: #4545d9;
+  --primary-soft: #efefff;
+  --primary-text: #5151f0;
+  --destructive-soft: #fef2f2;
+  --success: #15803d;
+  --border-strong: #d4d4d4;
+  --text-secondary: #525252;
+  --text-disabled: #a3a3a3;
+  --stage: #f5f5f5;
+  --stage-dot: #d4d4d4;
+
+  --brand-gradient: conic-gradient(
+    from 270deg,
+    rgb(129, 129, 255) 15%,
+    rgb(51, 219, 219) 40%,
+    rgb(51, 213, 142) 55%,
+    rgb(255, 214, 51) 65%,
+    rgb(252, 82, 125) 85%,
+    rgb(129, 129, 255) 100%
+  );
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.08);
+  --shadow-popover: 0 8px 24px -6px rgba(0, 0, 0, 0.12);
+  --shadow-toolbar: 0 8px 28px -8px rgba(0, 0, 0, 0.18);
+  --shadow-modal: 0 24px 64px -16px rgba(0, 0, 0, 0.25);
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 240ms;
+
+  color-scheme: light;
+}
+
+[data-app-theme="dark"] {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #171717;
+  --card-foreground: #fafafa;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --primary: #8181ff;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1f1f1f;
+  --secondary-foreground: #fafafa;
+  --muted: #1f1f1f;
+  --muted-foreground: #a1a1a1;
+  --accent: #222222;
+  --accent-foreground: #fafafa;
+  --destructive: #ff4d4f;
+  --border: #262626;
+  --input: #262626;
+  --ring: #8181ff;
+
+  --sidebar: #111111;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #8181ff;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #222222;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #262626;
+  --sidebar-ring: #8181ff;
+
+  --primary-hover: #9494ff;
+  --primary-active: #7070f5;
+  --primary-soft: rgba(129, 129, 255, 0.14);
+  --primary-text: #9a9aff;
+  --destructive-soft: rgba(255, 77, 79, 0.12);
+  --success: #4ade80;
+  --border-strong: #333333;
+  --text-secondary: #d4d4d4;
+  --text-disabled: #525252;
+  --stage: #0a0a0a;
+  --stage-dot: #262626;
+
+  --shadow-xs: none;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-popover: 0 8px 24px -6px rgba(0, 0, 0, 0.6);
+  --shadow-toolbar: 0 8px 28px -8px rgba(0, 0, 0, 0.7);
+  --shadow-modal: 0 24px 64px -16px rgba(0, 0, 0, 0.8);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-text: var(--primary-text);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-disabled: var(--text-disabled);
+  --color-stage: var(--stage);
+  --color-stage-dot: var(--stage-dot);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --text-micro: 11px;
+  --text-micro--line-height: 16px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-control: 13px;
+  --text-control--line-height: 20px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-title: 16px;
+  --text-title--line-height: 24px;
+  --text-modal-title: 18px;
+  --text-modal-title--line-height: 28px;
+  --text-display: 48px;
+  --text-display--line-height: 52px;
+  --text-h2: 32px;
+  --text-h2--line-height: 40px;
+  --text-h3: 20px;
+  --text-h3--line-height: 28px;
+  --text-lead: 16px;
+  --text-lead--line-height: 26px;
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-popover: var(--shadow-popover);
+  --shadow-toolbar: var(--shadow-toolbar);
+  --shadow-modal: var(--shadow-modal);
+
+  --ease-out: var(--ease-out);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/40;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground text-control antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="switch"],
+  [role="radio"],
+  a[href],
+  label[for],
+  select,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  /* Stage surface. The dot grid marks the stage as a workspace you place a device on,
+     kept by the owner under R-07 (see CLAUDE.md). */
+  .stage {
+    background-color: var(--stage);
+    background-image: radial-gradient(var(--stage-dot) 1px, transparent 1px);
+    background-size: 16px 16px;
+    background-position: -8px -8px;
+  }
+
+  /* Export CTA: gradient ring only on hover/focus (DESIGN.md §6.1). */
+  .btn-export {
+    position: relative;
+  }
+  .btn-export::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 10px;
+    padding: 1.5px;
+    background: var(--brand-gradient);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+  .btn-export:hover::before,
+  .btn-export:focus-visible::before {
+    opacity: 1;
+  }
+
+  .brand-mark {
+    background: var(--brand-gradient);
+  }
+
+  .spinner-gradient {
+    background: var(--brand-gradient);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+    animation: spin 1s linear infinite;
+  }
+}
+
+/* Chat canvas isolation (DESIGN.md §9.2). Nothing from the shell leaks inside. */
+[data-chat-canvas] {
+  all: initial;
+  display: block;
+  isolation: isolate;
+  contain: layout paint style;
+  -webkit-font-smoothing: antialiased;
+}
+[data-chat-canvas] *,
+[data-chat-canvas] *::before,
+[data-chat-canvas] *::after {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
