@@ -2,13 +2,13 @@
 
 import Link from "next/link"
 import { useStore } from "zustand"
-import { Download, Ellipsis, FilePlus2, PanelLeft, Redo2, RotateCcw, Settings2, Undo2 } from "lucide-react"
+import { Download, Ellipsis, FilePlus2, PanelLeft, Redo2, RotateCcw, Settings2, SunMoon, Undo2 } from "lucide-react"
 import { toast } from "sonner"
 import type { PlatformId } from "@/types/project"
 import { useProjectStore } from "@/store/project"
 import { useUiStore } from "@/store/ui"
+import { useAppTheme } from "@/lib/app-theme"
 import { platforms } from "@/platforms/registry"
-import { cn } from "@/lib/utils"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { IconButton } from "./IconButton"
@@ -27,13 +27,14 @@ function SaveIndicator() {
       </span>
     )
   return (
-    <span role="status" className="hidden text-caption text-muted-foreground xl:inline">
+    <span role="status" className="sr-only text-caption text-muted-foreground xl:not-sr-only xl:inline">
       {status === "loading" ? "Loading" : status === "saving" ? "Saving" : "Saved in this browser"}
     </span>
   )
 }
 
 export function TopBar({ compactLeft, compactInspector }: { compactLeft: boolean; compactInspector: boolean }) {
+  const [theme, setTheme] = useAppTheme()
   const title = useProjectStore((s) => s.project.title)
   const isSample = useProjectStore((s) => s.project.isSample)
   const platform = useProjectStore((s) => s.project.platform)
@@ -71,7 +72,7 @@ export function TopBar({ compactLeft, compactInspector }: { compactLeft: boolean
         <span className="hidden text-title font-semibold tracking-[-0.01em] lg:inline">Fake Chat Studio</span>
       </Link>
       <span className="mx-1 hidden h-5 w-px bg-border-strong sm:block" aria-hidden="true" />
-      <div className="flex min-w-0 items-center gap-2">
+      <div className="flex min-w-0 flex-1 items-center gap-2 md:flex-none">
         <label htmlFor="project-title" className="sr-only">
           Project name
         </label>
@@ -80,7 +81,7 @@ export function TopBar({ compactLeft, compactInspector }: { compactLeft: boolean
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           onBlur={(e) => !e.target.value.trim() && setTitle("Untitled chat")}
-          className="h-8 w-28 min-w-0 rounded-lg border border-transparent bg-transparent px-2 text-control font-medium outline-none hover:border-border focus-visible:border-primary focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_25%,transparent)] sm:w-44"
+          className="h-8 w-full min-w-0 rounded-lg border border-transparent bg-transparent px-2 text-control font-medium outline-none hover:border-border focus-visible:border-primary focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_25%,transparent)] md:w-44"
         />
         {isSample ? (
           <span className="hidden h-5 items-center rounded-sm bg-muted px-1.5 text-caption font-medium text-text-secondary sm:inline-flex">Sample</span>
@@ -103,11 +104,11 @@ export function TopBar({ compactLeft, compactInspector }: { compactLeft: boolean
         </Select>
       </div>
 
-      <div className={cn("flex items-center gap-1", "ml-auto md:ml-0")}>
+      <div className="flex shrink-0 items-center gap-1 md:ml-0">
         <SaveIndicator />
         <IconButton label="Undo" shortcut={`${mod}Z`} icon={<Undo2 {...icon} />} disabled={!canUndo} onClick={editor.undo} className="hidden sm:inline-flex" />
         <IconButton label="Redo" shortcut={`⇧${mod}Z`} icon={<Redo2 {...icon} />} disabled={!canRedo} onClick={editor.redo} className="hidden sm:inline-flex" />
-        <ThemeToggle />
+        <ThemeToggle className="hidden sm:inline-flex" />
         <DropdownMenu>
           <DropdownMenuTrigger
             aria-label="More"
@@ -122,18 +123,22 @@ export function TopBar({ compactLeft, compactInspector }: { compactLeft: boolean
             <DropdownMenuItem className="gap-2 text-control [&_svg]:size-4" onSelect={() => replace("sample")}>
               <RotateCcw strokeWidth={1.75} aria-hidden="true" /> Load sample chat
             </DropdownMenuItem>
+            {/* The theme button is hidden below 640px to make room for the title. */}
+            <DropdownMenuItem className="gap-2 text-control sm:hidden [&_svg]:size-4" onSelect={() => setTheme(theme === "dark" ? "light" : "dark")}>
+              <SunMoon strokeWidth={1.75} aria-hidden="true" /> {theme === "dark" ? "Light theme" : "Dark theme"}
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
         {compactInspector ? (
           <IconButton label="Chat settings" icon={<Settings2 {...icon} />} onClick={() => setInspectorOpen(true)} />
         ) : null}
-        <span className="mx-1.5 h-5 w-px bg-border-strong" aria-hidden="true" />
+        <span className="mx-1.5 hidden h-5 w-px bg-border-strong sm:block" aria-hidden="true" />
         <button
           type="button"
           onClick={() => setExportOpen(true)}
           className="btn-export inline-flex h-8 items-center gap-1.5 rounded-lg bg-primary px-3 text-control font-medium text-primary-foreground outline-none transition-colors duration-[var(--dur-fast)] hover:bg-primary-hover active:bg-primary-active focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          <Download className="size-4" strokeWidth={1.75} aria-hidden="true" />
+          <Download className="hidden size-4 sm:block" strokeWidth={1.75} aria-hidden="true" />
           Export
         </button>
       </div>

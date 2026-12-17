@@ -1,14 +1,34 @@
 # Fake Chat Studio
 
-Build mock WhatsApp, Instagram DM and TikTok DM conversations in the browser and export them as PNG. Everything stays in your browser (IndexedDB); there is no backend.
+Browser-only editor for mock chat screenshots in WhatsApp, Instagram DM and TikTok DM layouts. No backend and no account: projects are saved in the browser (IndexedDB) and exported as PNG.
 
-## Develop
+## Features
+- Three layouts, each in light and dark: WhatsApp, Instagram DM, TikTok DM. Switching layouts keeps the messages.
+- Messages: text, photo, voice note, sticker, date chip, reply quote, reaction, read receipts, edited label, typing bubble.
+- Contact: name, username, picture, status (online, typing, last seen, custom), verified badge.
+- Device: iPhone, Android or no frame; status bar time, battery, charging, carrier.
+- Two ways to write: List (composer, drag to reorder) or Script (one `me:` / `them:` line per message).
+- PNG export at 1x, 2x or 3x, with or without the frame; small watermark on by default, removable.
+- Undo/redo, autosave, keyboard shortcuts, studio light/dark theme.
 
-```bash
-pnpm install
-pnpm dev          # http://localhost:3000
-pnpm test         # unit tests (Vitest)
-pnpm test:e2e     # browser tests (Playwright)
+## Script mode
+```
+-- Today --
+them: Are we still on for Saturday? @09:32
+me: Yes! I booked the court for 10. @09:35
+me: [voice 0:07]
+me: [photo] caption
+them: [sticker 😂]
 ```
 
-Design direction lives in `DESIGN.md`. Agent rules live in `CLAUDE.md` and `.claude/skills/antislop*` (vendored from miqdadbadjuber/anti-slop v4.1.1, MIT).
+## Commands
+- `pnpm dev`: dev server on http://localhost:3000 (`/` landing, `/studio` editor)
+- `pnpm build`, `pnpm lint`, `pnpm typecheck`
+- `pnpm test`: Vitest unit tests
+- `pnpm test:e2e`: Playwright e2e (reuses a running dev server on port 3000, or starts one)
+
+## Project notes
+- Design direction: `DESIGN.md`. Design rules: `.claude/skills/antislop` (gate reports in `docs/antislop-gate.md`).
+- Add a platform: create `src/platforms/<id>/` and register it in `src/platforms/registry.ts`.
+
+Mockups only. Not affiliated with WhatsApp, Instagram or TikTok. Do not use it to impersonate people or mislead.

@@ -45,17 +45,18 @@ export function FloatingToolbar({ zoom }: { zoom: number }) {
       <IconButton size={36} side="top" label="Undo" shortcut={`${mod}Z`} icon={<Undo2 {...icon} />} disabled={!canUndo} onClick={editor.undo} />
       <IconButton size={36} side="top" label="Redo" shortcut={`⇧${mod}Z`} icon={<Redo2 {...icon} />} disabled={!canRedo} onClick={editor.redo} />
       <Divider />
-      <IconButton size={36} side="top" label="Zoom out" shortcut={`${mod}−`} icon={<ZoomOut {...icon} />} disabled={zoom <= ZOOM_MIN} onClick={() => setZoom(zoom - 0.1)} />
+      {/* Below 640px the zoom stepper does not fit; Fit stays, which is what a phone needs. */}
+      <IconButton size={36} side="top" className="hidden sm:inline-flex" label="Zoom out" shortcut={`${mod}−`} icon={<ZoomOut {...icon} />} disabled={zoom <= ZOOM_MIN} onClick={() => setZoom(zoom - 0.1)} />
       <button
         type="button"
         onClick={() => setZoom(1)}
         aria-label={`Zoom ${Math.round(zoom * 100)} percent. Reset to 100 percent`}
         title="Reset to 100%"
-        className="h-9 w-12 rounded-lg font-mono text-caption text-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/40"
+        className="hidden h-9 w-12 rounded-lg font-mono text-caption sm:block text-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/40"
       >
         {Math.round(zoom * 100)}%
       </button>
-      <IconButton size={36} side="top" label="Zoom in" shortcut={`${mod}=`} icon={<ZoomIn {...icon} />} disabled={zoom >= ZOOM_MAX} onClick={() => setZoom(zoom + 0.1)} />
+      <IconButton size={36} side="top" className="hidden sm:inline-flex" label="Zoom in" shortcut={`${mod}=`} icon={<ZoomIn {...icon} />} disabled={zoom >= ZOOM_MAX} onClick={() => setZoom(zoom + 0.1)} />
       <IconButton size={36} side="top" label="Fit to screen" shortcut="⇧1" pressed={fit} icon={<Maximize {...icon} />} onClick={() => setFit(true)} />
     </div>
   )

@@ -3,7 +3,8 @@ import { readFile } from "node:fs/promises"
 
 export async function openStudio(page: Page) {
   await page.goto("/studio")
-  await expect(page.getByText("Saved in this browser")).toBeVisible()
+  // The save indicator is visually hidden below 1280px, so wait for its text, not its visibility.
+  await expect(page.getByRole("status").filter({ hasText: "Saved in this browser" })).toHaveCount(1)
   await expect(page.locator("#export-root [data-msg-id]").first()).toBeVisible()
 }
 
