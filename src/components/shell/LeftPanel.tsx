@@ -6,12 +6,16 @@ import { cn } from "@/lib/utils"
 import { ShellAvatar } from "./ShellAvatar"
 import { MessageList } from "./MessageList"
 import { Composer } from "./Composer"
+import { BulkEditor } from "./BulkEditor"
+import { SegmentedControl } from "./SegmentedControl"
 
 export function LeftPanel({ className }: { className?: string }) {
   const participants = useProjectStore((s) => s.project.participants)
   const count = useProjectStore((s) => s.project.messages.length)
   const setTab = useUiStore((s) => s.setInspectorTab)
   const setInspectorOpen = useUiStore((s) => s.setInspectorOpen)
+  const mode = useUiStore((s) => s.editorMode)
+  const setMode = useUiStore((s) => s.setEditorMode)
 
   return (
     <div className={cn("flex min-h-0 flex-col", className)}>
@@ -36,16 +40,32 @@ export function LeftPanel({ className }: { className?: string }) {
           ))}
         </ul>
       </div>
-      <div className="flex shrink-0 items-center justify-between px-4 pt-3 pb-2">
+      <div className="flex shrink-0 items-center gap-2 px-4 pt-3 pb-2">
         <h2 className="text-micro font-medium tracking-[0.04em] text-muted-foreground uppercase">Messages</h2>
         <span className="font-mono text-caption text-muted-foreground" aria-label={`${count} messages`}>
           {count}
         </span>
+        <SegmentedControl
+          label="Editing mode"
+          value={mode}
+          onChange={setMode}
+          options={[
+            { value: "write", label: "List" },
+            { value: "bulk", label: "Script" },
+          ]}
+          className="ml-auto"
+        />
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto pb-2">
-        <MessageList />
-      </div>
-      <Composer />
+      {mode === "bulk" ? (
+        <BulkEditor />
+      ) : (
+        <>
+          <div className="min-h-0 flex-1 overflow-y-auto pb-2">
+            <MessageList />
+          </div>
+          <Composer />
+        </>
+      )}
     </div>
   )
 }

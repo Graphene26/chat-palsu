@@ -104,6 +104,7 @@ function Row({ message, sender, selected, time }: { message: Message; sender?: P
 }
 
 export function MessageList() {
+  const dndId = React.useId()
   const project = useProjectStore((s) => s.project)
   const moveMessage = useProjectStore((s) => s.moveMessage)
   const selectedId = useUiStore((s) => s.selectedId)
@@ -146,7 +147,7 @@ export function MessageList() {
   }
 
   return (
-    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
+    <DndContext id={dndId} sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
       <SortableContext items={project.messages.map((m) => m.id)} strategy={verticalListSortingStrategy}>
         <ul data-message-list aria-label="Messages" onKeyDown={onKeyDown} className="flex flex-col gap-0.5 px-2">
           {project.messages.map((m) => (
