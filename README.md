@@ -1,4 +1,4 @@
-# Fake Chat Studio
+# Chat Palsu
 
 Browser-only editor for mock chat screenshots in WhatsApp, Instagram DM and TikTok DM layouts. No backend and no account: projects are saved in the browser (IndexedDB) and exported as PNG.
 

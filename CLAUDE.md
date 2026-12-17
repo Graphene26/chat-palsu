@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# Fake Chat Studio
+# Chat Palsu
 
 Browser-only editor for mock chat screenshots (WhatsApp, Instagram DM, TikTok DM). Next.js 16 App Router, Tailwind v4, shadcn/ui (radix base), Zustand + zundo, IndexedDB. No backend.
 

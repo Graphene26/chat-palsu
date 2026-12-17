@@ -66,10 +66,10 @@ export function TopBar({ compactLeft, compactInspector }: { compactLeft: boolean
       <Link
         href="/"
         className="flex shrink-0 items-center gap-2 rounded-md px-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-        aria-label="Fake Chat Studio home"
+        aria-label="Chat Palsu home"
       >
         <span className="brand-mark size-6 rounded-md" aria-hidden="true" />
-        <span className="hidden text-title font-semibold tracking-[-0.01em] lg:inline">Fake Chat Studio</span>
+        <span className="hidden text-title font-semibold tracking-[-0.01em] lg:inline">Chat Palsu</span>
       </Link>
       <span className="mx-1 hidden h-5 w-px bg-border-strong sm:block" aria-hidden="true" />
       <div className="flex min-w-0 flex-1 items-center gap-2 md:flex-none">

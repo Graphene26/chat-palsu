@@ -16,7 +16,7 @@ export default function Home() {
         <nav aria-label="Main" className="mx-auto flex h-14 max-w-[1200px] items-center gap-3 px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring/40">
             <span className="brand-mark size-6 rounded-md" aria-hidden="true" />
-            <span className="text-title font-semibold tracking-[-0.01em]">Fake Chat Studio</span>
+            <span className="text-title font-semibold tracking-[-0.01em]">Chat Palsu</span>
           </Link>
           <div className="ml-auto flex items-center gap-1">
             <a href="#layouts" className="hidden h-8 items-center rounded-lg px-3 text-control text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 sm:inline-flex">

@@ -9,7 +9,7 @@ export interface ExportOptions {
   onProgress?: (ratio: number) => void
 }
 
-export const WATERMARK_TEXT = "Made with Fake Chat Studio"
+export const WATERMARK_TEXT = "Made with Chat Palsu"
 
 
 /** Draws the mockup label centered just above the bottom of the message area (above any input bar). */
